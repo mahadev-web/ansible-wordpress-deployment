@@ -1,0 +1,37 @@
+---
+- name: Download phpMyAdmin
+  get_url:
+    url: https://files.phpmyadmin.net/phpMyAdmin/5.2.3/phpMyAdmin-5.2.3-all-languages.tar.gz
+    dest: /tmp/phpmyadmin.tar.gz
+
+- name: Extract phpMyAdmin
+  unarchive:
+    src: /tmp/phpmyadmin.tar.gz
+    dest: /tmp
+    remote_src: yes
+
+- name: Remove existing phpMyAdmin
+  file:
+    path: /usr/share/phpmyadmin
+    state: absent
+
+- name: Install phpMyAdmin
+  copy:
+    src: /tmp/phpMyAdmin-5.2.3-all-languages/
+    dest: /usr/share/phpmyadmin/
+    remote_src: true
+
+- name: Deploy phpMyAdmin configuration
+  template:
+    src: config.inc.php.j2
+    dest: /usr/share/phpmyadmin/config.inc.php
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Set permissions
+  file:
+    path: /usr/share/phpmyadmin
+    owner: root
+    group: root
+    recurse: yes

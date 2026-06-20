@@ -1,0 +1,23 @@
+---
+- name: Check if WordPress already installed
+  command: >
+    wp core is-installed
+    --path={{ web_root }}
+  become: true
+  become_user: "{{ hosting_user }}"
+  register: wp_installed
+  failed_when: false
+  changed_when: false
+
+- name: Install WordPress
+  command: >
+    wp core install
+    --url=https://{{ domain_name }}
+    --title="{{ site_title }}"
+    --admin_user="{{ wp_admin_user }}"
+    --admin_password="{{ wp_admin_password }}"
+    --admin_email="{{ wp_admin_email }}"
+    --path={{ web_root }}
+  become: true
+  become_user: "{{ hosting_user }}"
+  when: wp_installed.rc != 0

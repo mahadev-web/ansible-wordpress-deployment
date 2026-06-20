@@ -1,0 +1,30 @@
+---
+- name: Install MariaDB Server
+  dnf:
+    name: "{{ mariadb_package }}"
+    state: present
+
+- name: Install MariaDB Client
+  dnf:
+    name: mariadb1011
+    state: present
+
+- name: Install Python PIP
+  dnf:
+    name: python3-pip
+    state: present
+
+- name: Install PyMySQL using pip
+  pip:
+    name: PyMySQL
+    state: present
+
+- name: Enable MariaDB Service
+  service:
+    name: mariadb
+    enabled: true
+
+- name: Start MariaDB Service
+  service:
+    name: mariadb
+    state: started

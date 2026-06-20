@@ -1,0 +1,19 @@
+---
+- name: Install common packages
+  dnf:
+    name: "{{ common_packages }}"
+    state: present
+
+- name: Create hosting user
+  user:
+    name: "{{ hosting_user }}"
+    shell: /bin/bash
+    create_home: true
+
+- name: Create website root directory
+  file:
+    path: "{{ web_root }}"
+    state: directory
+    owner: "{{ hosting_user }}"
+    group: "{{ hosting_user }}"
+    mode: '0755'

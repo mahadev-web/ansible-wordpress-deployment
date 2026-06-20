@@ -1,0 +1,11 @@
+---
+- name: Create first post
+  command: >
+    wp post create
+    --post_title="{{ first_post_title }}"
+    --post_content="{{ first_post_content }}"
+    --post_status=publish
+    --post_type=post
+    --path={{ web_root }}
+  become: true
+  become_user: "{{ hosting_user }}"

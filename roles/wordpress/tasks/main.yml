@@ -1,0 +1,37 @@
+---
+- name: Download WordPress
+  get_url:
+    url: https://wordpress.org/latest.tar.gz
+    dest: /tmp/latest.tar.gz
+
+- name: Extract WordPress
+  unarchive:
+    src: /tmp/latest.tar.gz
+    dest: /tmp
+    remote_src: yes
+
+- name: Copy WordPress Files
+  copy:
+    src: /tmp/wordpress/
+    dest: "{{ web_root }}/"
+    remote_src: yes
+    owner: "{{ hosting_user }}"
+    group: "{{ hosting_user }}"
+
+- name: Set WordPress Ownership
+  file:
+    path: "{{ web_root }}"
+    owner: "{{ hosting_user }}"
+    group: "{{ hosting_user }}"
+    recurse: yes
+
+- name: Create wp-config.php
+  template:
+    src: wp-config.php.j2
+    dest: "{{ web_root }}/wp-config.php"
+    owner: "{{ hosting_user }}"
+    group: "{{ hosting_user }}"
+    mode: '0644'
+- import_tasks: wpcli.yml
+- import_tasks: install.yml
+- import_tasks: post.yml

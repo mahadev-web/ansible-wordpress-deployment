@@ -1,0 +1,101 @@
+---
+# ==========================================
+# Domain Configuration
+# ==========================================
+
+domain_name: fresh.mahadevcloud.online
+
+# ==========================================
+# Website Configuration
+# ==========================================
+
+site_name: blog
+
+hosting_user: hosting
+
+web_root: /home/hosting/blog/public
+
+# ==========================================
+# Database Configuration
+# ==========================================
+
+db_root_password: RootDB@2026!
+
+db_name: wordpress
+
+db_user: wpuser
+
+db_password: WPDB@2026!
+
+# ==========================================
+# WordPress Configuration
+# ==========================================
+
+wp_admin_user: admin
+
+wp_admin_password: WPAdmin@2026!
+
+wp_admin_email: admin@mahadevcloud.online
+
+# ==========================================
+# PHP Configuration
+# ==========================================
+
+php_version: "8.2"
+
+# ==========================================
+# MariaDB Configuration
+# ==========================================
+
+mariadb_package: mariadb1011-server
+
+# ==========================================
+# Common Packages
+# ==========================================
+
+common_packages:
+  - vim
+  - wget
+  - unzip
+  - tar
+  - git
+
+# ==========================================
+# SSL Configuration
+# ==========================================
+
+ssl_email: admin@mahadevcloud.online
+
+# ==========================================
+# Nginx Configuration
+# ==========================================
+
+nginx_listen_port: 80
+
+# ==========================================
+# SFTP Configuration
+# ==========================================
+
+sftp_group: sftpusers
+
+# SSL Configuration
+
+ssl_email: admin@mahadevcloud.online
+hosting_password: redhat
+hosting_password_hash: "$6$euqNblC.8KRH.2KM$w4zJPuad0noDICwfN.EHaR0uNx93FJBUgFL5SsEskCYvYGQtZWTwCwkoU76NVrFCRACIHALphZhhY.e5peaem0"
+php_fpm_socket: /run/php-fpm/www.sock
+
+site_title: Mahadev Cloud Blog
+
+first_post_title: About Me
+
+first_post_content: |
+  My name is Mahadev K J.
+
+  I am a BSc Computer Science graduate with an interest in Linux, AWS, RHCSA and DevOps.
+
+  My goal is to build a career in cloud and infrastructure automation.
+
+  This website was deployed automatically using Ansible.
+
+

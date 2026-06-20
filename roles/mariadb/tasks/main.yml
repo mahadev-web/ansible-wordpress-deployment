@@ -1,0 +1,50 @@
+---
+- name: Install MariaDB Server
+  dnf:
+    name: "{{ mariadb_package }}"
+    state: present
+
+- name: Install MariaDB Client
+  dnf:
+    name: mariadb1011
+    state: present
+
+- name: Install Python PIP
+  dnf:
+    name: python3-pip
+    state: present
+
+- name: Install PyMySQL
+  pip:
+    name: PyMySQL
+    state: present
+
+- name: Enable MariaDB Service
+  service:
+    name: mariadb
+    enabled: true
+
+- name: Start MariaDB Service
+  service:
+    name: mariadb
+    state: started
+
+- name: Create WordPress Database
+  community.mysql.mysql_db:
+    name: "{{ db_name }}"
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
+
+- name: Create WordPress Database User
+  community.mysql.mysql_user:
+    name: "{{ db_user }}"
+    password: "{{ db_password }}"
+    priv: "{{ db_name }}.*:ALL"
+    host: localhost
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
+
+- name: Flush Database Privileges
+  community.mysql.mysql_query:
+    query: FLUSH PRIVILEGES;
+    login_unix_socket: /var/lib/mysql/mysql.sock

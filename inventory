@@ -1,0 +1,5 @@
+[wordpress]
+newslave-v3 ansible_host=172.31.12.155
+
+[wordpress:vars]
+ansible_user=ansible
